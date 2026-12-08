@@ -307,13 +307,23 @@ export function BibleReaderPage() {
                         const isSelected = selectedVerses.some(item => item.id === studyVerse.id)
 
                         return (
-                          <button
+                          <span
                             key={studyVerse.id}
                             id={`verse-${verse.verse}`}
-                            type="button"
-                            onClick={() => setSelectedVerses(current => toggleSelectedVerse(current, studyVerse))}
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => {
+                              if (window.getSelection()?.toString().trim()) return
+                              setSelectedVerses(current => toggleSelectedVerse(current, studyVerse))
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault()
+                                setSelectedVerses(current => toggleSelectedVerse(current, studyVerse))
+                              }
+                            }}
                             className={cn(
-                              "mr-1 inline rounded-md px-1 text-left transition-colors hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 focus-visible:ring-offset-2",
+                              "mr-1 inline cursor-pointer select-text rounded-md px-1 text-left transition-colors hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 focus-visible:ring-offset-2",
                               highlight && verseHighlightClasses[highlight],
                               isSelected && "ring-2 ring-warm-500/50 ring-offset-1",
                             )}
@@ -324,7 +334,7 @@ export function BibleReaderPage() {
                               {verse.verse}
                             </sup>
                             <span>{verse.text}</span>
-                          </button>
+                          </span>
                         )
                       })}
                     </p>

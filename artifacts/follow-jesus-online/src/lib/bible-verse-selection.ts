@@ -20,6 +20,16 @@ export function selectionReference(verses: StudyVerse[]): string {
   return `${ordered[0].bookName} ${ordered[0].chapter}:${ranges.join(", ")}`;
 }
 
+export function formatSelectedVersesForCopy(verses: StudyVerse[], version: "NET" | "KJV"): string {
+  if (!verses.length) return "";
+  const ordered = [...verses].sort((a, b) => a.verse - b.verse);
+  const reference = selectionReference(ordered);
+  const body = ordered.length === 1
+    ? ordered[0].text
+    : ordered.map(verse => `${verse.verse} ${verse.text}`).join(" ");
+  return `${body}\n—${reference} (${version})`;
+}
+
 export function toggleSelectedBookmarks(data: BibleStudyData, verses: StudyVerse[]): BibleStudyData {
   const ids = new Set(verses.map(verse => verse.id));
   const allSaved = verses.length > 0 && verses.every(verse => data.bookmarks.some(item => item.id === verse.id));

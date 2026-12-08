@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { highlightSelectedVerses, selectionReference, toggleSelectedBookmarks, toggleSelectedVerse } from "../src/lib/bible-verse-selection.ts";
+import {
+  formatSelectedVersesForCopy,
+  highlightSelectedVerses,
+  selectionReference,
+  toggleSelectedBookmarks,
+  toggleSelectedVerse,
+} from "../src/lib/bible-verse-selection.ts";
 import { getVerseKey, parseImportedBibleStudyData, type BibleStudyData, type StudyVerse } from "../src/hooks/use-bible-study.ts";
 
 const verse = (number: number): StudyVerse => ({
@@ -39,4 +46,26 @@ test("bulk highlights preserve other verses and round-trip through backup/restor
   assert.deepEqual(parseImportedBibleStudyData(JSON.stringify(updated)), updated);
   const cleared = highlightSelectedVerses(updated, [verse(1), verse(2)], null);
   assert.deepEqual(Object.keys(cleared.highlights), [verse(9).id]);
+});
+
+test("copy formatter formats single verses and multi-verse passages with their translation", () => {
+  assert.equal(formatSelectedVersesForCopy([], "NET"), "");
+  assert.equal(formatSelectedVersesForCopy([verse(16)], "NET"), "Verse 16\n—John 1:16 (NET)");
+  assert.equal(
+    formatSelectedVersesForCopy([verse(3), verse(1), verse(2)], "KJV"),
+    "1 Verse 1 2 Verse 2 3 Verse 3\n—John 1:1–3 (KJV)",
+  );
+  assert.equal(
+    formatSelectedVersesForCopy([verse(5), verse(2)], "NET"),
+    "2 Verse 2 5 Verse 5\n—John 1:2, 5 (NET)",
+  );
+});
+
+test("Bible reader allows native text selection across verses and provides copy actions", async () => {
+  const reader = await readFile(new URL("../src/pages/bible-reader.tsx", import.meta.url), "utf8");
+  assert.match(reader, /id=\{`verse-\$\{verse\.verse\}`\}[\s\S]*role="button"[\s\S]*select-text/);
+  assert.match(reader, /window\.getSelection\(\)\?\.toString\(\)\.trim\(\)/);
+  const tools = await readFile(new URL("../src/components/bible-study-tools.tsx", import.meta.url), "utf8");
+  assert.match(tools, /data-testid="button-copy-verses"/);
+  assert.match(tools, /data-testid="button-copy-verses-mobile"/);
 });
