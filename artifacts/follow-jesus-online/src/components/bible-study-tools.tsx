@@ -1,8 +1,10 @@
 import { ChangeEvent, useEffect, useRef, useState } from "react"
-import { selectionReference } from "@/lib/bible-verse-selection"
+import { formatSelectedVersesForCopy, selectionReference } from "@/lib/bible-verse-selection"
 import { Link } from "wouter"
 import {
   Bookmark,
+  Check,
+  Copy,
   Download,
   FileUp,
   Highlighter,
@@ -68,6 +70,7 @@ export function BibleStudyTools({
 }: BibleStudyToolsProps) {
   const [isNoteOpen, setIsNoteOpen] = useState(false)
   const [isImportOpen, setIsImportOpen] = useState(false)
+  const [copiedSelection, setCopiedSelection] = useState(false)
   const [noteDraft, setNoteDraft] = useState("")
   const [pendingImport, setPendingImport] = useState<BibleStudyData | null>(null)
   const importInputRef = useRef<HTMLInputElement>(null)
@@ -82,11 +85,58 @@ export function BibleStudyTools({
   const hasHighlights = selectedVerses.some(verse => study.data.highlights[verse.id])
   const selectedReference = selectionReference(selectedVerses)
   const selectedText = selectedVerses.map(verse => `${verse.text}\n—${verse.bookName} ${verse.chapter}:${verse.verse}`).join("\n\n")
+  const selectedCopyText = formatSelectedVersesForCopy(selectedVerses, version)
   const selectedNote = selectedVerse ? study.data.notes[selectedVerse.id]?.note ?? "" : ""
 
   useEffect(() => {
     setNoteDraft(selectedNote)
   }, [selectedNote, selectedVerse?.id])
+
+  useEffect(() => {
+    setCopiedSelection(false)
+  }, [selectedReference, version])
+
+  const copySelectedVerses = async () => {
+    if (!selectedCopyText) return
+    let copied = false
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(selectedCopyText)
+        copied = true
+      }
+    } catch {
+      // Fall through to execCommand fallback below.
+    }
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea")
+        textarea.value = selectedCopyText
+        textarea.setAttribute("readonly", "")
+        textarea.style.position = "fixed"
+        textarea.style.opacity = "0"
+        document.body.appendChild(textarea)
+        textarea.select()
+        copied = document.execCommand("copy")
+        document.body.removeChild(textarea)
+      } catch {
+        copied = false
+      }
+    }
+    if (copied) {
+      setCopiedSelection(true)
+      toast({
+        title: selectedVerses.length > 1 ? "Verses copied" : "Verse copied",
+        description: `${selectedReference} (${version}) copied to your clipboard.`,
+      })
+      window.setTimeout(() => setCopiedSelection(false), 2000)
+    } else {
+      toast({
+        title: "Copy failed",
+        description: "Your browser blocked clipboard access. You can still drag to select the verse text and copy it manually.",
+        variant: "destructive",
+      })
+    }
+  }
 
   const shareUrl = selectedVerse
     ? `${window.location.origin}${window.location.pathname}${window.location.search}#verses-${selectedVerses.map(verse => verse.verse).join(",")}`
@@ -259,17 +309,31 @@ export function BibleStudyTools({
               </div>
             </div>
 
-            <ShareButton
-              title={`${selectedReference} (${version})`}
-              text={`${selectedText}\n\n${version === "NET" ? "Scripture quoted from the NET Bible." : "King James Version (public domain)."}`}
-              url={shareUrl}
-              label={selectedVerses.length > 1 ? "Share verses" : "Share verse"}
-              className="mt-4 w-full border-warm-200 hover:bg-warm-50"
-            />
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="border-warm-200 hover:bg-warm-50"
+                onClick={copySelectedVerses}
+                aria-label={selectedVerses.length > 1 ? `Copy ${selectedReference}` : `Copy ${selectedReference}`}
+                data-testid="button-copy-verses"
+              >
+                {copiedSelection ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
+                {copiedSelection ? "Copied" : "Copy"}
+              </Button>
+              <ShareButton
+                title={`${selectedReference} (${version})`}
+                text={`${selectedText}\n\n${version === "NET" ? "Scripture quoted from the NET Bible." : "King James Version (public domain)."}`}
+                url={shareUrl}
+                label={selectedVerses.length > 1 ? "Share" : "Share"}
+                className="h-9 w-full border-warm-200 hover:bg-warm-50"
+              />
+            </div>
           </>
         ) : (
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Tap one or more verses in the passage, then save, highlight or share your selection. Tap a selected verse again to remove it. Notes are written one verse at a time.
+            Tap one or more verses in the passage, then copy, save, highlight or share your selection. Tap a selected verse again to remove it. Notes are written one verse at a time.
           </p>
         )}
       </section>
@@ -410,7 +474,7 @@ export function BibleStudyTools({
               )}
             </div>
 
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            <div className="mt-2 grid grid-cols-4 gap-2">
               <Button
                 type="button"
                 size="sm"
@@ -435,9 +499,22 @@ export function BibleStudyTools({
                 <NotebookPen className="mr-1 h-4 w-4" />
                 Note
               </Button>
+
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={copySelectedVerses}
+                data-testid="button-copy-verses-mobile"
+                className="w-full px-2 border-warm-200 hover:bg-warm-50"
+              >
+                {copiedSelection ? <Check className="mr-1 h-4 w-4" /> : <Copy className="mr-1 h-4 w-4" />}
+                {copiedSelection ? "Copied" : "Copy"}
+              </Button>
+
               <ShareButton
-                  title={`${selectedReference} (${version})`}
-                  text={`${selectedText}\n\n${version === "NET" ? "Scripture quoted from the NET Bible." : "King James Version (public domain)."}`}
+                title={`${selectedReference} (${version})`}
+                text={`${selectedText}\n\n${version === "NET" ? "Scripture quoted from the NET Bible." : "King James Version (public domain)."}`}
                 url={shareUrl}
                 label="Share"
                 className="h-9 w-full justify-center px-2 border-warm-200 hover:bg-warm-50"

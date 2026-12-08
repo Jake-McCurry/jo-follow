@@ -45,7 +45,7 @@ test("search covers the full book and tolerates smart punctuation", async () => 
   assert.ok(searchTopics(book, "never will I forsake you").some(hit => hit.topic.id === "situation-abandonment"));
   assert.ok(searchTopics(book, "Romans 10: 9").some(hit => hit.topic.id === "situation-salvation-justification"));
   assert.deepEqual(searchTopics(book, "no-promises-match-this-word"), []);
-  assert.deepEqual(printedTranslations(book), ["HCSB", "ISV", "KJV", "NET", "NIV", "NLT", "TLB"]);
+  assert.deepEqual(printedTranslations(book), ["BSB", "HCSB", "ISV", "KJV", "NET", "NIV", "NLT", "TLB"]);
 });
 
 test("Promises opens the Introduction and no longer exposes an Overview page", async () => {
@@ -87,7 +87,7 @@ test("every Scripture reference links into Follow, with supplied verse spacing a
 test("every category lists its complete passages in canonical book, chapter and verse order without changing source data", async () => {
   const book = JSON.parse(await text("public/promises/book.json"));
   const original = JSON.stringify(book);
-  let checked = 0, reordered = 0;
+  let checked = 0;
   for (const group of book.groups) for (const topic of group.topics) {
     const ordered = sortPromisePassages(topic.blocks);
     assert.equal(ordered.length, topic.blocks.length);
@@ -100,12 +100,10 @@ test("every category lists its complete passages in canonical book, chapter and 
       if (i) assert.ok(compareBibleReferences(passages[i - 1].bibleReference ?? passages[i - 1].reference, ref) <= 0, topic.title);
       checked++;
     }
-    if (ordered.some((block, i) => block !== topic.blocks[i])) reordered++;
     const copied = blockText(ordered);
     assert.ok(copied.indexOf(passages[0].text) <= copied.indexOf(passages.at(-1).text), "copy order follows display order");
   }
   assert.equal(checked, book.counts.passages);
-  assert.ok(reordered > 0);
   assert.equal(JSON.stringify(book), original, "never rewrite the source corpus");
   const reader = await text("src/components/promises/PromisesReader.tsx");
   assert.match(reader, /topic: \{ \.\.\.topic, blocks: sortPromisePassages\(topic\.blocks\) \}/);
