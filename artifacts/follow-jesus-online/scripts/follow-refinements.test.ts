@@ -17,9 +17,11 @@ test("four books have verified eBook destinations; Building Blocks has none", ()
 
 test("navigation and footer use the requested destinations and labels", () => {
   const layout = source("components/layout.tsx");
-  for (const value of ['href="/connect-with-god"', 'href="/knowing-god"', 'Questions &amp; Comments', "About Us", "Contact Us"]) {
+  for (const value of ['JesusOnline Follow', 'aria-label="JesusOnline Follow home"', 'href="/connect-with-god"', 'href="/knowing-god"', 'Questions &amp; Comments', "About Us", "Contact Us"]) {
     assert.ok(layout.includes(value), value);
   }
+  assert.ok(!layout.includes("JO FOLLOW"));
+  assert.match(layout, /id="site-menu"[\s\S]*href="https:\/\/jesusonlineministries\.org\/about-us"[\s\S]*>[\s\S]*About Us[\s\S]*<\/nav>/);
   assert.ok(!layout.includes('href="/#connect-with-god"'));
   assert.ok(!layout.includes("Saved Bible Items"));
   assert.ok(source("App.tsx").includes('<Route path="/connect-with-god" component={ConnectWithGodPage} />'));
