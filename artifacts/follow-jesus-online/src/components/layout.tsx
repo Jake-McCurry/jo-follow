@@ -42,17 +42,17 @@ export function Layout({ children, trackHistory = true }: { children: ReactNode;
         <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between px-5 sm:px-8 md:h-[70px]">
           <Link
             href="/"
-            className="inline-flex items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
-            aria-label="JO FOLLOW home"
+            className="inline-flex items-center gap-2.5 sm:gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand"
+            aria-label="JesusOnline Follow home"
           >
             <img
               src={joLogo}
               alt=""
               width="352"
               height="356"
-              className="h-8 w-auto sm:h-10"
+              className="h-8 w-auto shrink-0 sm:h-10"
             />
-            <span className="font-sans text-xl font-bold tracking-wide text-white">JO FOLLOW</span>
+            <span className="font-sans text-lg font-bold tracking-wide text-white whitespace-nowrap sm:text-xl">JesusOnline Follow</span>
           </Link>
           <div className="flex items-center gap-3 sm:gap-5">
           <Link
@@ -145,6 +145,13 @@ export function Layout({ children, trackHistory = true }: { children: ReactNode;
               >
                 Questions &amp; Comments
               </Link>
+              <a
+                href="https://jesusonlineministries.org/about-us"
+                onClick={() => setIsMenuOpen(false)}
+                className="border-b border-warm-200 px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-warm-50 hover:text-warm-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500"
+              >
+                About Us
+              </a>
               <Link
                 href="/xp-pages"
                 onClick={() => setIsMenuOpen(false)}

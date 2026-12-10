@@ -147,7 +147,7 @@ function PageMetadata() {
     title = `${intro?.title ?? 'Introduction'} | Knowing God Topical Bible | Follow Jesus Online`;
     description = intro?.description ?? 'Introductory material from Knowing God.';
   } else if (knowingGodPath === '/promises') {
-    title = 'God’s Promises for Hope | JO FOLLOW';
+    title = 'God’s Promises for Hope | JesusOnline Follow';
     description = 'Study God’s promises for your situation, feelings, relationships, identity, future, and God’s character.';
   } else if (pathname === '/bible/saved') {
     title = 'Saved Bible Items | Follow Jesus Online';
