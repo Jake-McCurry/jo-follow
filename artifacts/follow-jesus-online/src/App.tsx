@@ -90,8 +90,8 @@ export async function preloadInitialPage(pathname: string) {
     [/^\/gf\/?$/, GoFurtherPage],
     [/^\/faith\/[^/]+/, FaithArticlePage],
     [/^\/faith\/?$/, FaithPage],
-    [/^\/disciple-truths\/[^/]+/, DiscipleTruthsArticlePage],
-    [/^\/disciple-truths\/?$/, DiscipleTruthsPage],
+    [/^\/disciples-truths\/[^/]+/, DiscipleTruthsArticlePage],
+    [/^\/disciples-truths\/?$/, DiscipleTruthsPage],
     [/^\/jesus-truths\/[^/]+/, JesusTruthsArticlePage],
     [/^\/jesus-truths\/?$/, JesusTruthsPage],
     [/^\/relationships\/[^/]+\/[^/]+/, RelationshipsArticlePage],
@@ -257,9 +257,9 @@ function PageMetadata() {
       title = `${article.title} | Follow Jesus Online`;
       description = article.excerpt;
     }
-  } else if (pathname.startsWith('/faith/') || pathname.startsWith('/disciple-truths/') || pathname.startsWith('/jesus-truths/')) {
+  } else if (pathname.startsWith('/faith/') || pathname.startsWith('/disciples-truths/') || pathname.startsWith('/jesus-truths/')) {
     const parts = pathname.split('/');
-    const seriesId = parts[1] as 'faith' | 'disciple-truths' | 'jesus-truths';
+    const seriesId = parts[1] as 'faith' | 'disciples-truths' | 'jesus-truths';
     const match = getTeachingSeriesArticleSummary(seriesId, parts[2] ?? '');
     const fallbackSeries = TEACHING_SERIES[seriesId];
     title = match
@@ -268,8 +268,8 @@ function PageMetadata() {
     description = match
       ? `Read "${match.article.title}" from ${match.series.title} on JesusOnline Follow.`
       : fallbackSeries.subtitle;
-  } else if (pathname === '/faith' || pathname === '/faith/' || pathname === '/disciple-truths' || pathname === '/disciple-truths/' || pathname === '/jesus-truths' || pathname === '/jesus-truths/') {
-    const seriesId = pathname.replace(/^\/|\/$/g, '') as 'faith' | 'disciple-truths' | 'jesus-truths';
+  } else if (pathname === '/faith' || pathname === '/faith/' || pathname === '/disciples-truths' || pathname === '/disciples-truths/' || pathname === '/jesus-truths' || pathname === '/jesus-truths/') {
+    const seriesId = pathname.replace(/^\/|\/$/g, '') as 'faith' | 'disciples-truths' | 'jesus-truths';
     const series = TEACHING_SERIES[seriesId];
     title = `${series.title} | JesusOnline Follow`;
     description = series.subtitle;
@@ -392,8 +392,8 @@ function Router() {
         <Route path="/knowing-god/introduction/:section" component={KnowingGodIntroductionPage} />
         <Route path="/faith" component={FaithPage} />
         <Route path="/faith/:slug" component={FaithArticlePage} />
-        <Route path="/disciple-truths" component={DiscipleTruthsPage} />
-        <Route path="/disciple-truths/:slug" component={DiscipleTruthsArticlePage} />
+        <Route path="/disciples-truths" component={DiscipleTruthsPage} />
+        <Route path="/disciples-truths/:slug" component={DiscipleTruthsArticlePage} />
         <Route path="/jesus-truths" component={JesusTruthsPage} />
         <Route path="/jesus-truths/:slug" component={JesusTruthsArticlePage} />
         <Route path="/relationships" component={RelationshipsPage} />

@@ -198,7 +198,7 @@ export function FaithArticlePage() {
 }
 
 export function DiscipleTruthsArticlePage() {
-  return <TeachingSeriesArticle seriesId="disciple-truths" />;
+  return <TeachingSeriesArticle seriesId="disciples-truths" />;
 }
 
 export function JesusTruthsArticlePage() {

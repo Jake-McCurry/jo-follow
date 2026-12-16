@@ -17,7 +17,7 @@ const articles: PublishedArticle[] = [
 
 test("the topic menu includes every requested topic in document order", () => {
   assert.deepEqual(TOPIC_MENU_LINKS.map((item) => item.label), [
-    "Bible", "Holy Spirit", "Prayer", "Promises", "Knowing God", "Hope", "Relationships", "Books", "Videos", "Discipleship",
+    "Bible", "Holy Spirit", "Prayer", "Promises", "Knowing God", "Hope", "Relationships", "Discipleship", "Books", "Videos",
   ]);
 });
 

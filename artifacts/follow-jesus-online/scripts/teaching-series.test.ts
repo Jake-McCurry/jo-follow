@@ -6,7 +6,7 @@ import { TEACHING_SERIES } from "../src/data/teaching-series";
 test("all three teaching series have the expected article counts and local JSON files", () => {
   const expected: Record<string, number> = {
     faith: 10,
-    "disciple-truths": 10,
+    "disciples-truths": 10,
     "jesus-truths": 9,
   };
   for (const [id, count] of Object.entries(expected)) {
@@ -27,13 +27,13 @@ test("all three teaching series have the expected article counts and local JSON 
   assert.equal(existsSync(new URL("../public/series/images/faith-10-1.png", import.meta.url)), true);
 });
 
-test("/faith, /disciple-truths, and /jesus-truths routes are wired in App.tsx and route-preloads.ts", () => {
+test("/faith, /disciples-truths, and /jesus-truths routes are wired in App.tsx and route-preloads.ts", () => {
   const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
   for (const route of [
     "/faith",
     "/faith/:slug",
-    "/disciple-truths",
-    "/disciple-truths/:slug",
+    "/disciples-truths",
+    "/disciples-truths/:slug",
     "/jesus-truths",
     "/jesus-truths/:slug",
   ]) {

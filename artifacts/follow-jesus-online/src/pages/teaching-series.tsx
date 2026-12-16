@@ -157,7 +157,7 @@ export function FaithPage() {
 }
 
 export function DiscipleTruthsPage() {
-  return <TeachingSeriesHub seriesId="disciple-truths" />;
+  return <TeachingSeriesHub seriesId="disciples-truths" />;
 }
 
 export function JesusTruthsPage() {

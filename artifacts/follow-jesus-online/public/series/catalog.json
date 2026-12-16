@@ -85,18 +85,19 @@
       }
     ]
   },
-  "disciple-truths": {
-    "id": "disciple-truths",
-    "basePath": "/disciple-truths",
-    "title": "Walking It Out: Truths the Disciples Taught",
-    "subtitle": "A Ten-Day Devotional Series — How to Live as a Follower of Jesus",
+  "disciples-truths": {
+    "id": "disciples-truths",
+    "basePath": "/disciples-truths",
+    "title": "Truths the Disciples Taught",
+    "subtitle": "Discover the foundational truths the early disciples proclaimed and learn to live them out.",
     "introParagraphs": [
-      "Jesus called people to follow Him. The apostles then showed the church how to walk that life out day by day in the power of the Holy Spirit. Their letters are full of practical truth about living as ordinary believers who belong to Christ—putting off the old, putting on the new, walking by the Spirit, loving one another, and staying faithful until He returns.",
-      "This ten-day series gathers the central truths the disciples taught about Christian living. Each day includes full passages from the New English Translation (NET), a brief reflection, a practical response, and a prayer. The aim is not merely to understand these principles, but to walk them out in daily life."
+      "After Jesus’ resurrection and ascension, the disciples (apostles) faithfully taught what they had received from Him. Empowered by the Holy Spirit, they proclaimed the gospel, established the church, and wrote letters that unfold the implications of life in Christ. Their teaching centers on the finished work of Jesus, the reality of the new birth, the identity and calling of God’s people, and the power of the Spirit for holy living and mission.",
+      "In this collection you will explore key truths the disciples taught in the book of Acts and the New Testament letters. Each of the series listed below is designed to help you (and those you equip) understand these apostolic teachings, see how they flow from the person and work of Jesus, and put them into practice in daily life. These truths form the foundation for a healthy church, a secure identity in Christ, and a fruitful walk with God.",
+      "Whether you are growing in your own walk with Jesus or helping others take next steps in discipleship, these truths will ground you in the apostolic message and call you to live as a faithful follower of Christ."
     ],
     "quote": null,
-    "articlesHeading": "Ten-Day Devotional Series",
-    "articlesSubtitle": "Full Scripture passages, reflection, practical response, and prayer for each day.",
+    "articlesHeading": "Explore These Series",
+    "articlesSubtitle": "",
     "closingHeading": "Walking It Out Together",
     "closingParagraphs": [
       "As you move through the ten days, ask the Lord to make these truths real in you—so that your life increasingly reflects the One you follow."
@@ -169,13 +170,15 @@
     "id": "jesus-truths",
     "basePath": "/jesus-truths",
     "title": "Truths Jesus Taught",
-    "subtitle": "A Collection of Devotional Series",
+    "subtitle": "Discover the life-changing words of Jesus and learn to live them out.",
     "introParagraphs": [
-      "Jesus did not leave His message scattered or unclear. He taught with authority about the Kingdom of God, the response He requires, the life of His followers, and His own identity and mission. These nine short series gather the main truths He taught so that we can hear Him clearly, respond with faith, and live as His disciples. Each series is designed for personal reflection or group study, with full Scripture passages, practical responses, and prayer."
+      "Jesus did not merely offer advice or a new set of rules. He announced that the kingdom of God had arrived in Him, called people to repent and believe the gospel, and showed what life under God’s rule looks like. His teachings cut to the heart—addressing love for God and neighbor, forgiveness, trust, prayer, true righteousness, and the cost of following Him. Above all, they point to Himself as the way, the truth, and the life.",
+      "In this collection you will explore the central truths Jesus taught in the Gospels. Each of the series listed below is designed to help you (and those you equip) understand what Jesus said, see how it connects to who He is, and put it into practice by the power of the Holy Spirit. These are not abstract ideas; they are the foundation for new life in Christ, a transformed heart, and a life that reflects the character of the King.",
+      "Whether you are growing in your own walk with Jesus or helping others take next steps in discipleship, these truths will anchor you in His word and call you to follow Him more closely."
     ],
     "quote": null,
-    "articlesHeading": "The Nine Series",
-    "articlesSubtitle": "Choose a devotional series to explore what Jesus taught and how to live it out.",
+    "articlesHeading": "Explore These Series",
+    "articlesSubtitle": "",
     "closingHeading": "Following the Words of Jesus",
     "closingParagraphs": [
       "Together these series provide a clear, biblical path from hearing the words of Jesus to responding with faith and living as His disciple."
