@@ -42,18 +42,19 @@ export const TEACHING_SERIES: Record<TeachingSeriesId, TeachingSeriesConfig> = {
     "id": "faith",
     "basePath": "/faith",
     "title": "Faith: Believing God for the Impossible",
-    "subtitle": "Walking through the life of honest, dependent faith",
+    "subtitle": "Learn to trust God fully and believe Him for what only He can do.",
     "introParagraphs": [
-      "Faith for the impossible is not reserved for the few “super” saints. It is available to all who dare to believe and trust in the One who is worthy of their everything. Faith is honest dependence on the God who is able, present, and faithful in every circumstance. The father’s cry in the passage above (Mark 9:24)—“I do believe; help me overcome my unbelief!”—captures the heart of this series. He had enough faith to come to Jesus, yet he also carried doubt and fear. He brought both to Jesus, and Jesus acted.",
-      "This series, “Faith: Believing God for the Impossible”, explores what that kind of faith looks like and how it is lived out. It begins by what it is, then traces how believers rest in God’s character, hold to His Word, take the next step, cooperate with the Spirit, stand against opposition, and grow in persevering dependence. Faith is not a demand for perfect certainty before God will work. It is the willingness to bring the trust we have and the unbelief that remains to Him, to keep our eyes on Him, and to take the next step He indicates."
+      "Faith is more than positive thinking or wishful optimism. Biblical faith is confident trust in the character, promises, and power of God. Jesus repeatedly called His followers to believe God for the impossible—whether healing the sick, moving mountains, receiving provision, or seeing lives transformed. The disciples taught that faith is the essential response to the gospel and the ongoing way we live in dependence on the Father.",
+      "In this collection you will explore what the Bible teaches about faith: its nature, its source, how it grows, and how it enables us to believe God for the impossible. Each of the series listed below is designed to help you (and those you equip) move from doubt or limited expectation to confident trust in God’s ability and willingness to act. These truths will strengthen your walk with Jesus and equip you to help others do the same.",
+      "Whether you are facing a situation that seems impossible or simply want to grow in daily trust, these resources will anchor you in God’s Word and call you to believe Him more fully."
     ],
     "quote": {
       "text": "“‘If you can’?” said Jesus. “Everything is possible for one who believes.” Immediately the boy’s father exclaimed, “I do believe; help me overcome my unbelief!”",
       "reference": "Mark 9:23–24",
       "href": "/bible/Mark/9#verse-23"
     },
-    "articlesHeading": "What This Series Covers (10 Articles)",
-    "articlesSubtitle": "The articles below walk through the life of faith.",
+    "articlesHeading": "Explore These Series",
+    "articlesSubtitle": "",
     "closingHeading": "An Invitation",
     "closingParagraphs": [
       "Wherever you are in your spiritual journey—whether faith feels strong, mixed, or barely present—the invitation is the same as long as you are willing to cry out like the father in Mark 9:24. Bring what you have to Jesus. Ask Him to help what is weak. Keep your eyes on Him. Take the next step. He is sufficient.",

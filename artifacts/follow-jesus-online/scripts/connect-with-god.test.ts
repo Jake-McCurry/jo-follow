@@ -17,7 +17,7 @@ const articles: PublishedArticle[] = [
 
 test("the topic menu includes every requested topic in document order", () => {
   assert.deepEqual(TOPIC_MENU_LINKS.map((item) => item.label), [
-    "Bible", "Holy Spirit", "Prayer", "Promises", "Knowing God", "Hope", "Relationships", "Books", "Videos",
+    "Bible", "Holy Spirit", "Prayer", "Promises", "Knowing God", "Hope", "Relationships", "Books", "Videos", "Discipleship",
   ]);
 });
 
@@ -58,7 +58,7 @@ test("every menu and resource destination resolves to existing content", () => {
       assert.ok(catalog.some((article: { href: string }) => article.href === href));
       continue;
     }
-    if (href === "/videos" || href === "/hope" || href === "/relationships" || href === "/gf/" || href === "/knowing-god" || href === "/promises") continue;
+    if (href === "https://equip.jesusonline.com" || href === "/videos" || href === "/hope" || href === "/relationships" || href === "/gf/" || href === "/knowing-god" || href === "/promises") continue;
     if (href.startsWith("/bible/")) {
       assert.ok(["/bible/John/1", "/bible/Romans/8"].includes(href), href);
       continue;

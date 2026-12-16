@@ -19,6 +19,7 @@ export const TOPIC_MENU_LINKS: TopicMenuLink[] = [
   { label: "Relationships", href: "/relationships" },
   { label: "Books", href: "/gf/" },
   { label: "Videos", href: "/videos" },
+  { label: "Discipleship", href: "https://equip.jesusonline.com" },
 ]
 
 export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
