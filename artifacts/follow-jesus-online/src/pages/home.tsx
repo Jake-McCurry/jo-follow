@@ -146,7 +146,7 @@ export function Home() {
                   Watch the Videos
                 </h3>
                 <p className="mb-6 flex-1 text-base leading-relaxed text-muted-foreground">
-                  Rewatch God’s Vision for Your Life and explore six encouraging video playlists on hope in times of crisis, experiencing God’s love, spiritual maturity, and breaking destructive habits.
+                  Watch God’s Vision for Your Life and explore six encouraging video playlists on hope in times of crisis, experiencing God’s love, spiritual maturity, and breaking destructive habits.
                 </p>
                 <Button asChild size="lg" className="w-full sm:w-auto sm:self-start group-hover:bg-[#004E8A]">
                   <Link href="/videos">
