@@ -21,17 +21,20 @@ test("the topic menu includes every requested topic in document order", () => {
   ]);
 });
 
-test("Connect with God preserves all nine resource titles and descriptions", () => {
-  assert.deepEqual(CONNECT_WITH_GOD_RESOURCES.map(({ title, description }) => ({ title, description })), [
-    { title: "Read the Bible", description: "Open the Word. Meet the Father." },
-    { title: "Knowing God / Topical Concordance", description: "A new view of the Father, one topic at a time." },
-    { title: "God’s Promises for Hope", description: "When feelings fail, His promises still stand." },
-    { title: "God’s Majesty", description: "Because of who God is, I worship." },
-    { title: "Your Identity in Christ", description: "Because of who I am in Christ, I belong." },
-    { title: "The Work of the Holy Spirit", description: "Because of what the Spirit does, I walk." },
-    { title: "Experiencing God 24/7", description: "Practice His presence from first light to last thought." },
-    { title: "Prayer Starters", description: "Begin the conversation." },
-    { title: "The Lord’s Prayer Guide", description: "Pray as Jesus taught—one topic at a time." },
+test("Connect with God preserves all twelve resources in the three 4-row columns", () => {
+  assert.deepEqual(CONNECT_WITH_GOD_RESOURCES.map(({ title, href }) => ({ title, href })), [
+    { title: "Read the Bible", href: "/bible/John/1" },
+    { title: "Knowing God / Topical Concordance", href: "/knowing-god" },
+    { title: "Truths Jesus Taught", href: "/jesus-truths" },
+    { title: "Truths the Disciples Taught", href: "/disciples-truths" },
+    { title: "God’s Promises for Hope", href: "/promises" },
+    { title: "Experiencing God 24/7", href: "/experiencing-god" },
+    { title: "Prayer Starters", href: "/prayer" },
+    { title: "The Lord’s Prayer Guide", href: "/lords-prayer" },
+    { title: "God’s Majesty", href: "/because/gods-majesty" },
+    { title: "Your Identity in Christ", href: "/because/your-identity-in-christ" },
+    { title: "The Work of the Holy Spirit", href: "/because/the-work-of-the-holy-spirit" },
+    { title: "Faith: Believing God for the Impossible", href: "/faith" },
   ]);
 });
 
@@ -58,7 +61,7 @@ test("every menu and resource destination resolves to existing content", () => {
       assert.ok(catalog.some((article: { href: string }) => article.href === href));
       continue;
     }
-    if (href === "https://equip.jesusonline.com" || href === "/videos" || href === "/hope" || href === "/relationships" || href === "/gf/" || href === "/knowing-god" || href === "/promises") continue;
+    if (href === "https://equip.jesusonline.com" || href === "/videos" || href === "/hope" || href === "/relationships" || href === "/faith" || href === "/jesus-truths" || href === "/disciples-truths" || href === "/gf/" || href === "/knowing-god" || href === "/promises") continue;
     if (href.startsWith("/bible/")) {
       assert.ok(["/bible/John/1", "/bible/Romans/8"].includes(href), href);
       continue;

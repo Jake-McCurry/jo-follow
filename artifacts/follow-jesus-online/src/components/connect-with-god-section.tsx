@@ -1,9 +1,9 @@
 import { Link } from "wouter"
 import { CONNECT_WITH_GOD_RESOURCES } from "@/data/connect-with-god"
 
-const resourceGroups = [0, 6, 3].map((start) => ({
+const resourceGroups = [0, 4, 8].map((start) => ({
   start,
-  resources: CONNECT_WITH_GOD_RESOURCES.slice(start, start + 3),
+  resources: CONNECT_WITH_GOD_RESOURCES.slice(start, start + 4),
 }))
 
 export function ConnectWithGodSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
@@ -20,7 +20,7 @@ export function ConnectWithGodSection({ headingLevel = 2 }: { headingLevel?: 1 |
         </Heading>
         <div className="mx-auto h-1 w-16 rounded-full bg-warm-accent" />
       </div>
-      <ul className="grid gap-3 md:grid-cols-3 md:gap-6">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
         {resourceGroups.map(({ resources, start }) => (
           <li key={resources[0].title} className="overflow-hidden rounded-xl border border-card-border bg-card">
             <ul className="divide-y divide-warm-200">

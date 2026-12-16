@@ -23,6 +23,7 @@ export const TOPIC_MENU_LINKS: TopicMenuLink[] = [
 ]
 
 export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
+  // Column 1
   {
     title: "Read the Bible",
     description: "Open the Word. Meet the Father.",
@@ -34,10 +35,37 @@ export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
     href: "/knowing-god",
   },
   {
+    title: "Truths Jesus Taught",
+    description: "Discover the life-changing words of Jesus and learn to live them out.",
+    href: "/jesus-truths",
+  },
+  {
+    title: "Truths the Disciples Taught",
+    description: "Discover the foundational truths the early disciples proclaimed and learn to live them out.",
+    href: "/disciples-truths",
+  },
+  // Column 2
+  {
     title: "God\u2019s Promises for Hope",
     description: "When feelings fail, His promises still stand.",
     href: "/promises",
   },
+  {
+    title: "Experiencing God 24/7",
+    description: "Practice His presence from first light to last thought.",
+    href: "/experiencing-god",
+  },
+  {
+    title: "Prayer Starters",
+    description: "Begin the conversation.",
+    href: "/prayer",
+  },
+  {
+    title: "The Lord\u2019s Prayer Guide",
+    description: "Pray as Jesus taught\u2014one topic at a time.",
+    href: "/lords-prayer",
+  },
+  // Column 3
   {
     title: "God\u2019s Majesty",
     description: "Because of who God is, I worship.",
@@ -54,18 +82,8 @@ export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
     href: "/because/the-work-of-the-holy-spirit",
   },
   {
-    title: "Experiencing God 24/7",
-    description: "Practice His presence from first light to last thought.",
-    href: "/experiencing-god",
-  },
-  {
-    title: "Prayer Starters",
-    description: "Begin the conversation.",
-    href: "/prayer",
-  },
-  {
-    title: "The Lord\u2019s Prayer Guide",
-    description: "Pray as Jesus taught\u2014one topic at a time.",
-    href: "/lords-prayer",
+    title: "Faith: Believing God for the Impossible",
+    description: "Learn to trust God fully and believe Him for what only He can do.",
+    href: "/faith",
   },
 ]
