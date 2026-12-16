@@ -20,26 +20,26 @@ export function ConnectWithGodSection({ headingLevel = 2 }: { headingLevel?: 1 |
         </Heading>
         <div className="mx-auto h-1 w-16 rounded-full bg-warm-accent" />
       </div>
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 md:items-stretch md:gap-6">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-3 md:items-stretch md:gap-5 lg:gap-6">
         {resourceGroups.map(({ resources, start }) => (
-          <li key={resources[0].title} className="flex overflow-hidden rounded-xl border border-card-border bg-card">
-            <ul className="grid w-full grid-rows-4 divide-y divide-warm-200">
+          <li key={resources[0].title} className="flex min-w-0 overflow-hidden rounded-xl border border-card-border bg-card">
+            <ul className="grid w-full min-w-0 grid-rows-4 divide-y divide-warm-200">
               {resources.map((item, itemIndex) => (
-                <li key={item.title} className="flex">
+                <li key={item.title} className="flex min-w-0">
                   <Link
                     href={item.href}
                     data-testid={`link-connect-${start + itemIndex}`}
-                    className="group flex w-full min-w-0 flex-col justify-center px-4 py-3.5 transition-colors hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0095FF] sm:px-5"
+                    className="group flex w-full min-w-0 flex-col justify-center px-4 py-3.5 transition-colors hover:bg-warm-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0095FF] lg:px-5"
                   >
                     <h3
                       title={item.title}
-                      className="truncate text-[0.95rem] font-bold leading-snug text-card-foreground group-hover:underline group-hover:underline-offset-4 lg:text-base"
+                      className="truncate text-[0.9rem] font-bold leading-snug text-card-foreground group-hover:underline group-hover:underline-offset-4 lg:text-[0.975rem]"
                     >
                       {item.title}
                     </h3>
                     <p
                       title={item.description}
-                      className="mt-1 truncate text-sm leading-snug text-muted-foreground"
+                      className="mt-1 truncate text-[0.8rem] leading-snug text-muted-foreground lg:text-[0.84rem]"
                     >
                       {item.description}
                     </p>

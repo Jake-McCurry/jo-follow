@@ -41,7 +41,7 @@ export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
   },
   {
     title: "Truths the Disciples Taught",
-    description: "Foundational truths the early disciples lived out.",
+    description: "Foundational truths the apostles lived out.",
     href: "/disciples-truths",
   },
   // Column 2
