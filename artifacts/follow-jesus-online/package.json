@@ -16,7 +16,7 @@
     "test:bible-study": "node --import tsx --test scripts/bible-study-validation.test.ts scripts/bible-verse-selection.test.ts scripts/bible-verse-navigation.test.ts",
     "test:recent-page": "node --import tsx --test scripts/recent-page.test.ts scripts/follow-refinements.test.ts",
     "test:rewatch": "python3 scripts/rewatch-docx-source.test.py && node --import tsx --test scripts/rewatch-videos.test.ts",
-    "test:connect": "node --import tsx --test scripts/connect-with-god.test.ts scripts/because-statements.test.mjs && pnpm run test:prayer",
+    "test:connect": "node --import tsx --test scripts/connect-with-god.test.ts scripts/because-statements.test.mjs scripts/hope.test.ts scripts/relationships.test.ts scripts/teaching-series.test.ts && pnpm run test:prayer",
     "test:prayer": "node --test scripts/prayer-source.test.mjs",
     "test:knowing-god": "python3 scripts/knowing-god-source-validation.test.py && python3 scripts/knowing-god-net-validation.test.py && node --import tsx --test scripts/knowing-god-regressions.test.mjs scripts/knowing-god-ui.test.ts scripts/knowing-god-appendices.test.ts scripts/knowing-god-passages.test.mjs scripts/knowing-god-net.test.mjs scripts/knowing-god-net-loader.test.mjs scripts/knowing-god-integration.test.mjs && pnpm run test:full-bible-search",
     "test:full-bible-search": "python3 scripts/generate-full-bible-search.py --check && node --import tsx --test scripts/full-bible-search.test.ts",

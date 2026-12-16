@@ -111,7 +111,7 @@ export function Layout({ children, trackHistory = true }: { children: ReactNode;
                 Going to Heaven?
               </Link>
               <Link
-                href="/rewatch"
+                href="/videos"
                 onClick={() => setIsMenuOpen(false)}
                 className="border-b border-warm-200 px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-warm-50 hover:text-warm-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500"
               >
@@ -138,6 +138,15 @@ export function Layout({ children, trackHistory = true }: { children: ReactNode;
               >
                 Connect with God
               </Link>
+              <a
+                href="https://equip.jesusonline.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+                className="border-b border-warm-200 px-4 py-3 text-base font-semibold text-foreground transition-colors hover:bg-warm-50 hover:text-warm-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500"
+              >
+                Discipleship
+              </a>
               <Link
                 href="/message"
                 onClick={() => setIsMenuOpen(false)}

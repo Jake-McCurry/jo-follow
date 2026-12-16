@@ -3,9 +3,10 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { REWATCH_VIDEOS } from "@/data/rewatch-videos";
+import { playlistThumbnailUrl, VIDEO_PLAYLISTS } from "@/data/video-playlists";
 import { ChevronLabel } from "@/components/navigation-chevrons";
 
-export function RewatchPage({ videoId }: { videoId?: string } = {}) {
+export function VideosPage({ videoId }: { videoId?: string } = {}) {
   const videos = videoId ? REWATCH_VIDEOS.filter(video => video.id === videoId) : REWATCH_VIDEOS;
   return (
     <Layout>
@@ -81,6 +82,57 @@ export function RewatchPage({ videoId }: { videoId?: string } = {}) {
             </section>
           ))}
         </div>
+
+        {!videoId && (
+          <section
+            aria-labelledby="video-playlists-heading"
+            className="mt-16 border-t border-border/60 pt-12"
+            data-testid="video-playlists-section"
+          >
+            <div className="mb-8 text-center">
+              <h2
+                id="video-playlists-heading"
+                className="mb-3 font-serif text-3xl font-bold text-foreground sm:text-4xl"
+              >
+                Video Playlists
+              </h2>
+              <div className="mx-auto h-1 w-16 rounded-full bg-warm-accent" />
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {VIDEO_PLAYLISTS.map((playlist) => (
+                <Link
+                  key={playlist.slug}
+                  href={`/videos/playlists/${playlist.slug}`}
+                  data-testid={`playlist-card-${playlist.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-card-border bg-card shadow-sm transition-all hover:border-warm-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500"
+                >
+                  <div className="relative aspect-video w-full overflow-hidden bg-navy/10">
+                    <img
+                      src={playlistThumbnailUrl(playlist)}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 rounded-md bg-foreground/85 px-2.5 py-1 text-xs font-semibold text-white">
+                      {playlist.videos.length === 1
+                        ? "1 video"
+                        : `${playlist.videos.length} videos`}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <h3 className="text-lg font-bold leading-snug text-navy group-hover:text-warm-700">
+                      {playlist.title}
+                    </h3>
+                    <span className="mt-4 inline-flex text-sm font-semibold text-warm-700">
+                      <ChevronLabel text="View full playlist" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </Layout>
   );

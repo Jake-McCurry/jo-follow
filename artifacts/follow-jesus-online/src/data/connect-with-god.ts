@@ -15,8 +15,10 @@ export const TOPIC_MENU_LINKS: TopicMenuLink[] = [
   { label: "Prayer", href: "/prayer" },
   { label: "Promises", href: "/promises" },
   { label: "Knowing God", href: "/knowing-god" },
+  { label: "Hope", href: "/hope" },
+  { label: "Relationships", href: "/relationships" },
   { label: "Books", href: "/gf/" },
-  { label: "Videos", href: "/rewatch" },
+  { label: "Videos", href: "/videos" },
 ]
 
 export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [

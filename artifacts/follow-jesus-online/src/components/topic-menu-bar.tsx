@@ -3,8 +3,15 @@ import { TOPIC_MENU_LINKS } from "@/data/connect-with-god"
 
 export function TopicMenuBar() {
   const [location] = useLocation()
-  const pageLocation = location.replace(/\/$/, "") === "/videos" ? "/rewatch" : location
-  const isPrayerGuide = location.replace(/\/$/, "") === "/prayer"
+  const trimmed = location.replace(/\/$/, "")
+  const pageLocation = trimmed.startsWith("/videos/")
+    ? "/videos"
+    : trimmed.startsWith("/hope/")
+      ? "/hope"
+      : trimmed.startsWith("/relationships/")
+        ? "/relationships"
+        : location
+  const isPrayerGuide = trimmed === "/prayer"
   return (
     <nav
       aria-label="Topics"

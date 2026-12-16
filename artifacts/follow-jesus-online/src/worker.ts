@@ -93,6 +93,15 @@ export default {
       return handleBibleApi(request, url);
     }
 
+    if (
+      url.pathname === "/rewatch" ||
+      url.pathname === "/rewatch/" ||
+      url.pathname === "/rewatch-video" ||
+      url.pathname === "/rewatch-video/"
+    ) {
+      return Response.redirect(new URL(`/videos${url.search}`, url), 301);
+    }
+
     const assetResponse = await env.ASSETS.fetch(request);
     const response = new Response(assetResponse.body, assetResponse);
     response.headers.set("X-Robots-Tag", "noindex, follow");
