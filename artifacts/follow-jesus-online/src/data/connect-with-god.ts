@@ -52,7 +52,7 @@ export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
   },
   {
     title: "Experiencing God 24/7",
-    description: "Practice His presence from first light to last thought.",
+    description: "Practice His presence throughout your day.",
     href: "/experiencing-god",
   },
   {
