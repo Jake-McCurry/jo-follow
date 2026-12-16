@@ -1,4 +1,4 @@
-export type XPIntroductionType = "received" | "rededicated" | "believer";
+export type XPIntroductionType = "received" | "rededicated" | "believer" | "did-not-pray";
 
 export const XP_INTRODUCTIONS = {
   received: {
@@ -20,19 +20,28 @@ export const XP_INTRODUCTIONS = {
       "Even as a believer, questions still come. That is normal. The resources below are here to help you go deeper in what God has already given you.",
     ],
   },
+  "did-not-pray": {
+    title: "You Do Not Have to Decide Today",
+    paragraphs: [
+      "You watched. You did not pray. That is an honest answer, and it is all right to still be unsure.",
+      "Jesus does not ask you to pretend. If you have a question, start there. If you want to look again at who He is, that door is open.",
+    ],
+  },
 } as const;
 
 export const XP_TOP_TEN = [
   { title: "What does it mean that Jesus now lives within me?", href: "/adv/begin-the-adventure" },
+  { title: "How do I really get to know Jesus?", href: "/xp/know-Jesus" },
   { title: "How can I be sure that I’m going to heaven?", href: "/adv/citizen-of-heaven" },
   { title: "Who am I now that I belong to Jesus?", href: "/adv/your-new-identity-christ" },
   { title: "What kind of power does God give me?", href: "/adv/the-holy-spirit" },
   { title: "What do I do when I start to doubt?", href: "/adv/walking-by-faith" },
+  { title: "Where can I find hope in times of trouble?", href: "/hope" },
+  { title: "Why do I need other Christians?", href: "/adv/belonging-to-gods-family" },
+  { title: "How can I have better relationships?", href: "/relationships" },
   { title: "How does the Bible provide guidance for my daily choices?", href: "/adv/gods-word" },
   { title: "How can I talk to God like He’s really there?", href: "/adv/prayer" },
-  { title: "Why do I need other Christians?", href: "/adv/belonging-to-gods-family" },
   { title: "Does God have a purpose for my life?", href: "/adv/living-a-life-of-purpose" },
-  { title: "How do I really get to know Jesus?", href: "/xp/know-Jesus" },
 ] as const;
 
 export const XP_TOP_TEN_CLOSING = "These are honest questions with solid answers. Learn what it means to belong to Jesus, how to grow in your relationship with Him, and how to live the life He has already begun in you.";

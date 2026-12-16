@@ -83,8 +83,8 @@ const components: Components = {
   td: ({ children }) => <td><Enhanced>{children}</Enhanced></td>,
   blockquote: ({ children }) => <blockquote>{children}</blockquote>,
   a: ({ href, children }) => <MdLink href={href}>{children}</MdLink>,
-  img: ({ src, alt }) => typeof src === "string" && /^\/bible-resources\/images\/[\w-]+\.png$/.test(src)
-    ? <img src={assetUrl(src)} alt={alt ?? ""} loading="lazy" style={{ maxWidth: "100%", height: "auto" }} />
+  img: ({ src, alt }) => typeof src === "string" && /^\/(?:bible-resources|series)\/images\/[\w-]+\.(?:png|jpe?g|webp)$/.test(src)
+    ? <img src={assetUrl(src)} alt={alt ?? ""} loading="lazy" className="mx-auto my-6 rounded-xl border border-card-border" style={{ maxWidth: "100%", height: "auto" }} />
     : null,
 };
 

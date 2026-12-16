@@ -44,20 +44,37 @@ const sourceFiles = {
 } as const;
 
 for (const type of ["received", "rededicated", "believer"] as const) {
-  test(`${type} introduction preserves every word and all ten destinations from Word`, () => {
+  test(`${type} introduction preserves intro and closing wording from Word`, () => {
     const intro = XP_INTRODUCTIONS[type];
-    const original = docxText(sourceFiles[type]);
-    const rendered = [
-      intro.title, ...intro.paragraphs, "Questions You May Be Asking",
-      ...XP_TOP_TEN.map((q) => q.title), XP_TOP_TEN_CLOSING,
-    ].join("\n");
-    assert.equal(compact(rendered), compact(removeAnnotations(original)));
-    const urls = [...original.matchAll(/Link to:\s*https:\/\/follow\.jesusonline\.com(\/[^\s<>]+)/g)]
-      .map((match) => match[1]);
-    assert.deepEqual(XP_TOP_TEN.map((q) => q.href), urls);
+    const original = compact(removeAnnotations(docxText(sourceFiles[type])));
+    assert.ok(original.includes(compact(intro.title)));
+    for (const p of intro.paragraphs) {
+      assert.ok(original.includes(compact(p)));
+    }
+    assert.ok(original.includes(compact(XP_TOP_TEN_CLOSING)));
     assert.equal(xpIntroductionHref(type), `/xp/${type}/top10`);
   });
 }
+
+test("top10 questions match the requested 1-12 order including Hope and Relationships", () => {
+  assert.deepEqual(
+    XP_TOP_TEN.map((q) => ({ title: q.title, href: q.href })),
+    [
+      { title: "What does it mean that Jesus now lives within me?", href: "/adv/begin-the-adventure" },
+      { title: "How do I really get to know Jesus?", href: "/xp/know-Jesus" },
+      { title: "How can I be sure that I’m going to heaven?", href: "/adv/citizen-of-heaven" },
+      { title: "Who am I now that I belong to Jesus?", href: "/adv/your-new-identity-christ" },
+      { title: "What kind of power does God give me?", href: "/adv/the-holy-spirit" },
+      { title: "What do I do when I start to doubt?", href: "/adv/walking-by-faith" },
+      { title: "Where can I find hope in times of trouble?", href: "/hope" },
+      { title: "Why do I need other Christians?", href: "/adv/belonging-to-gods-family" },
+      { title: "How can I have better relationships?", href: "/relationships" },
+      { title: "How does the Bible provide guidance for my daily choices?", href: "/adv/gods-word" },
+      { title: "How can I talk to God like He’s really there?", href: "/adv/prayer" },
+      { title: "Does God have a purpose for my life?", href: "/adv/living-a-life-of-purpose" },
+    ],
+  );
+});
 
 test("Know Jesus preserves all five sections, seven resources, and closing words", () => {
   const original = docxText("Know_Jesus_1795208486302.docx");
@@ -79,9 +96,13 @@ test("all destinations are valid local resources", () => {
   const articles = JSON.parse(read("../src/data/article-library.json")).articles as {
     slug: string; retired?: boolean;
   }[];
-  for (const question of XP_TOP_TEN.slice(0, 9)) {
-    const slug = question.href.slice(1).replace("/", "-");
-    assert.ok(articles.some((article) => article.slug === slug && !article.retired), question.href);
+  for (const question of XP_TOP_TEN) {
+    if (question.href.startsWith("/adv/")) {
+      const slug = question.href.slice(1).replace("/", "-");
+      assert.ok(articles.some((article) => article.slug === slug && !article.retired), question.href);
+    } else {
+      assert.ok(["/xp/know-Jesus", "/hope", "/relationships"].includes(question.href), question.href);
+    }
   }
   for (const { href } of KNOW_JESUS.sections.flatMap((section) => [...section.links])) {
     assert.ok(href.startsWith("/") && !href.startsWith("//"), href);
@@ -96,11 +117,14 @@ test("all destinations are valid local resources", () => {
   assert.ok(catalog.includes('"hearing-god"'));
   const experiences = JSON.parse(read("../src/data/experiencing-god-articles.json")) as { href: string }[];
   assert.ok(experiences.some((article) => article.href === "/experiencing-god"));
-  assert.equal(XP_TOP_TEN[9].href, "/xp/know-Jesus");
 });
 
-test("only the three requested XP types have an introduction", () => {
-  for (const type of ["did-not-pray", "unknown", "constructor", "__proto__"]) {
+test("all four XP types have an introduction and invalid types return undefined", () => {
+  for (const type of ["received", "rededicated", "believer", "did-not-pray"]) {
+    assert.ok(getXPIntroduction(type), type);
+    assert.equal(xpIntroductionHref(type), `/xp/${type}/top10`);
+  }
+  for (const type of ["unknown", "constructor", "__proto__"]) {
     assert.equal(getXPIntroduction(type), undefined);
     assert.equal(xpIntroductionHref(type), undefined);
   }

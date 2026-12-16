@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import {
+  Redirect,
   Route,
   Switch,
   useLocation,
@@ -17,6 +18,10 @@ import { getXPIntroduction, KNOW_JESUS } from '@/data/xp-next-steps';
 import { knowingGodIntroductions } from '@/data/knowingGodIntroductions';
 import { getArticlePath, getArticleSlugFromPath } from '@/data/article-routing';
 import { getGFBook } from '@/data/go-further-library';
+import { getHopeArticleSummary } from '@/data/hope-articles';
+import { getRelationshipArticleSummary } from '@/data/relationships-articles';
+import { getTeachingSeriesArticleSummary, TEACHING_SERIES } from '@/data/teaching-series';
+import { getVideoPlaylist } from '@/data/video-playlists';
 import { Layout } from '@/components/layout';
 
 // Keep the homepage immediate; load all other reading surfaces on demand.
@@ -41,7 +46,18 @@ const KnowingGodPage = lazy(() => import('@/pages/knowing-god/index').then(m => 
 const PromisesPage = lazy(() => import('@/pages/promises/index').then(m => ({ default: m.PromisesPage })));
 const KnowingGodIntroductionIndexPage = lazy(() => import('@/pages/knowing-god/introduction').then(m => ({ default: m.KnowingGodIntroductionIndexPage })));
 const KnowingGodIntroductionPage = lazy(() => import('@/pages/knowing-god/introduction').then(m => ({ default: m.KnowingGodIntroductionPage })));
-const RewatchPage = lazy(() => import('@/pages/rewatch').then(m => ({ default: m.RewatchPage })));
+const VideosPage = lazy(() => import('@/pages/videos').then(m => ({ default: m.VideosPage })));
+const VideoPlaylistPage = lazy(() => import('@/pages/video-playlist').then(m => ({ default: m.VideoPlaylistPage })));
+const HopePage = lazy(() => import('@/pages/hope').then(m => ({ default: m.HopePage })));
+const HopeArticlePage = lazy(() => import('@/pages/hope-article').then(m => ({ default: m.HopeArticlePage })));
+const RelationshipsPage = lazy(() => import('@/pages/relationships').then(m => ({ default: m.RelationshipsPage })));
+const RelationshipsArticlePage = lazy(() => import('@/pages/relationships-article').then(m => ({ default: m.RelationshipsArticlePage })));
+const FaithPage = lazy(() => import('@/pages/teaching-series').then(m => ({ default: m.FaithPage })));
+const DiscipleTruthsPage = lazy(() => import('@/pages/teaching-series').then(m => ({ default: m.DiscipleTruthsPage })));
+const JesusTruthsPage = lazy(() => import('@/pages/teaching-series').then(m => ({ default: m.JesusTruthsPage })));
+const FaithArticlePage = lazy(() => import('@/pages/teaching-series-article').then(m => ({ default: m.FaithArticlePage })));
+const DiscipleTruthsArticlePage = lazy(() => import('@/pages/teaching-series-article').then(m => ({ default: m.DiscipleTruthsArticlePage })));
+const JesusTruthsArticlePage = lazy(() => import('@/pages/teaching-series-article').then(m => ({ default: m.JesusTruthsArticlePage })));
 const MessagePage = lazy(() => import('@/pages/message').then(m => ({ default: m.MessagePage })));
 const TranslatePage = lazy(() => import('@/pages/translate').then(m => ({ default: m.TranslatePage })));
 const ArticlePlaceholder = lazy(() => import('@/pages/article-placeholder').then(m => ({ default: m.ArticlePlaceholder })));
@@ -72,7 +88,18 @@ export async function preloadInitialPage(pathname: string) {
     [/^\/gf\/[^/]+\/[^/]+/, GFReadingPage],
     [/^\/gf\/[^/]+\/?$/, GFBookPage],
     [/^\/gf\/?$/, GoFurtherPage],
-    [/^\/(?:videos|rewatch|rewatch-video)(?:\/|$)/, RewatchPage],
+    [/^\/faith\/[^/]+/, FaithArticlePage],
+    [/^\/faith\/?$/, FaithPage],
+    [/^\/disciples-truths\/[^/]+/, DiscipleTruthsArticlePage],
+    [/^\/disciples-truths\/?$/, DiscipleTruthsPage],
+    [/^\/jesus-truths\/[^/]+/, JesusTruthsArticlePage],
+    [/^\/jesus-truths\/?$/, JesusTruthsPage],
+    [/^\/relationships\/[^/]+\/[^/]+/, RelationshipsArticlePage],
+    [/^\/relationships\/?$/, RelationshipsPage],
+    [/^\/hope\/[^/]+/, HopeArticlePage],
+    [/^\/hope\/?$/, HopePage],
+    [/^\/videos\/playlists\/[^/]+/, VideoPlaylistPage],
+    [/^\/videos(?:\/|$)/, VideosPage],
     [/^\/connect-with-god\/?$/, ConnectWithGodPage],
     [/^\/message\/?$/, MessagePage],
     [/^\/translate\/?$/, TranslatePage],
@@ -230,7 +257,50 @@ function PageMetadata() {
       title = `${article.title} | Follow Jesus Online`;
       description = article.excerpt;
     }
-  } else if (pathname === '/videos' || pathname === '/rewatch' || pathname === '/rewatch-video') {
+  } else if (pathname.startsWith('/faith/') || pathname.startsWith('/disciples-truths/') || pathname.startsWith('/jesus-truths/')) {
+    const parts = pathname.split('/');
+    const seriesId = parts[1] as 'faith' | 'disciples-truths' | 'jesus-truths';
+    const match = getTeachingSeriesArticleSummary(seriesId, parts[2] ?? '');
+    const fallbackSeries = TEACHING_SERIES[seriesId];
+    title = match
+      ? `${match.article.title} | ${match.series.title} | JesusOnline Follow`
+      : `${fallbackSeries.title} | JesusOnline Follow`;
+    description = match
+      ? `Read "${match.article.title}" from ${match.series.title} on JesusOnline Follow.`
+      : fallbackSeries.subtitle;
+  } else if (pathname === '/faith' || pathname === '/faith/' || pathname === '/disciples-truths' || pathname === '/disciples-truths/' || pathname === '/jesus-truths' || pathname === '/jesus-truths/') {
+    const seriesId = pathname.replace(/^\/|\/$/g, '') as 'faith' | 'disciples-truths' | 'jesus-truths';
+    const series = TEACHING_SERIES[seriesId];
+    title = `${series.title} | JesusOnline Follow`;
+    description = series.subtitle;
+  } else if (pathname.startsWith('/relationships/')) {
+    const parts = pathname.split('/');
+    const match = getRelationshipArticleSummary(parts[2] ?? '', parts[3] ?? '');
+    title = match
+      ? `${match.article.title} | ${match.collection.title} | JesusOnline Follow`
+      : 'Building Healthy Relationships | JesusOnline Follow';
+    description = match
+      ? `Read "${match.article.title}" from ${match.collection.title} on JesusOnline Follow.`
+      : 'Practical biblical help for attitudes, dating, marriage, and parenting.';
+  } else if (pathname === '/relationships' || pathname === '/relationships/') {
+    title = 'Building Healthy Relationships | JesusOnline Follow';
+    description = 'Practical biblical help for attitudes, dating, marriage, and parenting. Explore 57 biblical articles across four collections.';
+  } else if (pathname.startsWith('/hope/')) {
+    const article = getHopeArticleSummary(pathname.split('/')[2] ?? '');
+    title = article ? `${article.title} | Hope in Times of Crisis | JesusOnline Follow` : 'Hope in Times of Crisis | JesusOnline Follow';
+    description = article
+      ? `Read "${article.title}" from Hope in Times of Crisis on JesusOnline Follow.`
+      : 'Biblical hope that holds when life feels overwhelming.';
+  } else if (pathname === '/hope' || pathname === '/hope/') {
+    title = 'Hope in Times of Crisis | JesusOnline Follow';
+    description = 'Biblical hope that holds when life feels overwhelming. Explore 18 practical articles, videos, and God’s promises for hope.';
+  } else if (pathname.startsWith('/videos/playlists/')) {
+    const playlist = getVideoPlaylist(pathname.split('/')[3] ?? '');
+    title = playlist ? `${playlist.title} | Videos | Follow Jesus Online` : 'Videos | Follow Jesus Online';
+    description = playlist
+      ? `Watch the ${playlist.title} video playlist (${playlist.videos.length} ${playlist.videos.length === 1 ? 'video' : 'videos'}) on Follow Jesus Online.`
+      : 'Watch video playlists on Follow Jesus Online.';
+  } else if (pathname === '/videos' || pathname === '/videos/') {
     title = 'Watch the Videos | Follow Jesus Online';
     description = 'Watch Jesus’ Resurrection and You, The Gift of Heaven, God’s Vision, Personal Transformation, and Eternal Impact.';
   } else if (pathname === '/message') {
@@ -263,8 +333,8 @@ function PageMetadata() {
 
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     const articleSlug = getArticleSlugFromPath(pathname);
-    const canonicalPath = pathname === '/rewatch-video' || pathname === '/videos'
-      ? '/rewatch'
+    const canonicalPath = pathname === '/rewatch' || pathname === '/rewatch/' || pathname === '/rewatch-video' || pathname === '/rewatch-video/' || pathname === '/videos/'
+      ? '/videos'
       : pathname === '/gf'
         ? '/gf/'
         : isArticlePath && articleSlug
@@ -320,11 +390,24 @@ function Router() {
         <Route path="/promises" component={PromisesPage} />
         <Route path="/knowing-god/introduction" component={KnowingGodIntroductionIndexPage} />
         <Route path="/knowing-god/introduction/:section" component={KnowingGodIntroductionPage} />
-        <Route path="/videos"><RewatchPage /></Route>
-        <Route path="/rewatch"><RewatchPage /></Route>
-        <Route path="/rewatch-video"><RewatchPage /></Route>
+        <Route path="/faith" component={FaithPage} />
+        <Route path="/faith/:slug" component={FaithArticlePage} />
+        <Route path="/disciples-truths" component={DiscipleTruthsPage} />
+        <Route path="/disciples-truths/:slug" component={DiscipleTruthsArticlePage} />
+        <Route path="/jesus-truths" component={JesusTruthsPage} />
+        <Route path="/jesus-truths/:slug" component={JesusTruthsArticlePage} />
+        <Route path="/relationships" component={RelationshipsPage} />
+        <Route path="/relationships/:collection/:slug" component={RelationshipsArticlePage} />
+        <Route path="/hope" component={HopePage} />
+        <Route path="/hope/:slug" component={HopeArticlePage} />
+        <Route path="/videos/playlists/:slug" component={VideoPlaylistPage} />
+        <Route path="/videos"><VideosPage /></Route>
+        <Route path="/rewatch"><Redirect to="/videos" replace /></Route>
+        <Route path="/rewatch/"><Redirect to="/videos" replace /></Route>
+        <Route path="/rewatch-video"><Redirect to="/videos" replace /></Route>
+        <Route path="/rewatch-video/"><Redirect to="/videos" replace /></Route>
         <Route path="/videos/Gods-Vision">
-          <RewatchPage videoId="psw_5rn9WFY" />
+          <VideosPage videoId="psw_5rn9WFY" />
         </Route>
         <Route path="/message" component={MessagePage} />
         <Route path="/translate" component={TranslatePage} />

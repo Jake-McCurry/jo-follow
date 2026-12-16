@@ -21,6 +21,7 @@ test("navigation and footer use the requested destinations and labels", () => {
     assert.ok(layout.includes(value), value);
   }
   assert.ok(!layout.includes("JO FOLLOW"));
+  assert.match(layout, /id="site-menu"[\s\S]*Connect with God[\s\S]*href="https:\/\/equip\.jesusonline\.com"[\s\S]*Discipleship[\s\S]*Questions &amp; Comments[\s\S]*<\/nav>/);
   assert.match(layout, /id="site-menu"[\s\S]*href="https:\/\/jesusonlineministries\.org\/about-us"[\s\S]*>[\s\S]*About Us[\s\S]*<\/nav>/);
   assert.ok(!layout.includes('href="/#connect-with-god"'));
   assert.ok(!layout.includes("Saved Bible Items"));
