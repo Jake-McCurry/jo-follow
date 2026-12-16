@@ -52,7 +52,7 @@ class XPSourceTests(unittest.TestCase):
     def test_supplied_video_destination_uses_the_matching_video(self):
         app = (PROJECT / "src/App.tsx").read_text()
         self.assertIn('<Route path="/videos/Gods-Vision">', app)
-        self.assertIn('<RewatchPage videoId="psw_5rn9WFY" />', app)
+        self.assertIn('<VideosPage videoId="psw_5rn9WFY" />', app)
 
     def test_book_cover_and_removed_explanations_are_absent(self):
         self.assertNotIn("<img", SOURCE)
