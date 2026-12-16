@@ -36,12 +36,12 @@ export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
   },
   {
     title: "Truths Jesus Taught",
-    description: "Discover the life-changing words of Jesus and learn to live them out.",
+    description: "Discover the life-changing words of Jesus.",
     href: "/jesus-truths",
   },
   {
     title: "Truths the Disciples Taught",
-    description: "Discover the foundational truths the early disciples proclaimed and learn to live them out.",
+    description: "Foundational truths the early disciples lived out.",
     href: "/disciples-truths",
   },
   // Column 2
@@ -83,7 +83,7 @@ export const CONNECT_WITH_GOD_RESOURCES: ConnectWithGodResource[] = [
   },
   {
     title: "Faith: Believing God for the Impossible",
-    description: "Learn to trust God fully and believe Him for what only He can do.",
+    description: "Trust God fully for what only He can do.",
     href: "/faith",
   },
 ]
