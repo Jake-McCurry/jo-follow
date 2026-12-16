@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ConnectWithGodSection } from "@/components/connect-with-god-section";
 import { ShareButton } from "@/components/share-button";
-import { BookOpen, Search, HelpCircle, Compass, Download } from "lucide-react";
+import { BookOpen, Search, HelpCircle, Compass, Download, Library, PlayCircle } from "lucide-react";
 import { ChevronLabel } from "@/components/navigation-chevrons";
 import optimizedImages from "virtual:optimized-images";
 
@@ -92,6 +92,69 @@ export function Home() {
                 </a>
               </Button>
             </div>
+          </div>
+        </section>
+
+        {/* Books & Videos Showcase */}
+        <section
+          aria-labelledby="books-videos-heading"
+          className="animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200 fill-mode-both"
+        >
+          <div className="mb-8 text-center">
+            <h2 id="books-videos-heading" className="mb-4 text-3xl font-bold text-foreground">
+              Books &amp; Videos
+            </h2>
+            <div className="mx-auto h-1 w-16 rounded-full bg-warm-accent" />
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            <Card className="group flex h-full flex-col border-card-border bg-card shadow-sm transition-all hover:border-warm-400 hover:bg-warm-100 hover:shadow-md">
+              <CardContent className="flex h-full flex-col p-7 sm:p-8">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warm-100 text-warm-700 transition-transform group-hover:scale-105">
+                    <Library className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full bg-warm-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-warm-800">
+                    Go Further · Books
+                  </span>
+                </div>
+                <h3 className="mb-2 text-2xl font-bold text-secondary-foreground">
+                  Go Further Library
+                </h3>
+                <p className="mb-6 flex-1 text-base leading-relaxed text-muted-foreground">
+                  Explore five foundational books on walking in the Spirit, your new identity in Christ, cultivating a heart after God, and growing in maturity—read online or download free PDF eBooks.
+                </p>
+                <Button asChild size="lg" variant="warm" className="w-full sm:w-auto sm:self-start">
+                  <Link href="/gf/">
+                    <ChevronLabel text="Explore Books" tone="light" />
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="group flex h-full flex-col border-card-border bg-card shadow-sm transition-all hover:border-warm-400 hover:bg-warm-100 hover:shadow-md">
+              <CardContent className="flex h-full flex-col p-7 sm:p-8">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warm-100 text-warm-700 transition-transform group-hover:scale-105">
+                    <PlayCircle className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <span className="rounded-full bg-warm-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-warm-800">
+                    Videos · Watch &amp; Share
+                  </span>
+                </div>
+                <h3 className="mb-2 text-2xl font-bold text-secondary-foreground">
+                  Watch the Videos
+                </h3>
+                <p className="mb-6 flex-1 text-base leading-relaxed text-muted-foreground">
+                  Rewatch God’s Vision for Your Life and explore six encouraging video playlists on hope in times of crisis, experiencing God’s love, spiritual maturity, and breaking destructive habits.
+                </p>
+                <Button asChild size="lg" className="w-full sm:w-auto sm:self-start group-hover:bg-[#004E8A]">
+                  <Link href="/videos">
+                    <ChevronLabel text="Watch Videos" tone="light" />
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </section>
 
