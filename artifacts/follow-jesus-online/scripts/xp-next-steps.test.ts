@@ -129,8 +129,8 @@ test("all four XP types have an introduction and invalid types return undefined"
     assert.equal(xpIntroductionHref(type), undefined);
   }
   const xpPage = read("../src/pages/xp-page.tsx");
-  assert.ok(xpPage.includes('href={xpIntroductionHref(type)!} data-testid="xp-guide-link"'));
-  assert.ok(xpPage.includes('href="/videos/Gods-Vision"'));
+  assert.ok(xpPage.includes('href: "/videos/Gods-Vision"'));
+  assert.ok(xpPage.includes('href: "/adv/begin-the-adventure"'));
 });
 
 test("specific new routes precede the generic XP route and have distinct metadata", () => {
