@@ -25,6 +25,7 @@ export function routePreloadsPlugin(base: string): Plugin {
           ["^/gf/[^/]+/[^/]+", "gf/reading.tsx"],
           ["^/gf/[^/]+/?$", "gf/book.tsx"],
           ["^/gf/?$", "gf/index.tsx"],
+          ["^/books/?$", "books.tsx"],
           ["^/(?:faith|disciples-truths|jesus-truths)/[^/]+", "teaching-series-article.tsx"],
           ["^/(?:faith|disciples-truths|jesus-truths)/?$", "teaching-series.tsx"],
           ["^/relationships/[^/]+/[^/]+", "relationships-article.tsx"],
