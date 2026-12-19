@@ -39,6 +39,7 @@ const XPIntroductionPage = lazy(() => import('@/pages/xp-next-steps').then(m => 
 const KnowJesusPage = lazy(() => import('@/pages/xp-next-steps').then(m => ({ default: m.KnowJesusPage })));
 const ExploreArticlesPage = lazy(() => import('@/pages/explore-articles').then(m => ({ default: m.ExploreArticlesPage })));
 const GoFurtherPage = lazy(() => import('@/pages/gf/index').then(m => ({ default: m.GoFurtherPage })));
+const BooksPage = lazy(() => import('@/pages/books').then(m => ({ default: m.BooksPage })));
 const GFBookPage = lazy(() => import('@/pages/gf/book').then(m => ({ default: m.GFBookPage })));
 const GFReadingPage = lazy(() => import('@/pages/gf/reading').then(m => ({ default: m.GFReadingPage })));
 const HeartAfterGodIntroPage = lazy(() => import('@/pages/gf/heart-after-god-intro').then(m => ({ default: m.HeartAfterGodIntroPage })));
@@ -88,6 +89,7 @@ export async function preloadInitialPage(pathname: string) {
     [/^\/gf\/[^/]+\/[^/]+/, GFReadingPage],
     [/^\/gf\/[^/]+\/?$/, GFBookPage],
     [/^\/gf\/?$/, GoFurtherPage],
+    [/^\/books\/?$/, BooksPage],
     [/^\/faith\/[^/]+/, FaithArticlePage],
     [/^\/faith\/?$/, FaithPage],
     [/^\/disciples-truths\/[^/]+/, DiscipleTruthsArticlePage],
@@ -221,6 +223,9 @@ function PageMetadata() {
   } else if (pathname === '/gf' || pathname === '/gf/') {
     title = 'Go Further | Follow Jesus Online';
     description = 'The short guide showed you the path. These books walk it with you for a longer stretch.';
+  } else if (pathname === '/books' || pathname === '/books/') {
+    title = 'Books | Follow Jesus Online';
+    description = 'Six books to walk through the essentials of following Jesus, starting with The Adventure of Living with Jesus.';
   } else if (pathname.startsWith('/gf/')) {
     const parts = pathname.split('/').filter(Boolean);
     if (parts.length === 2) {
@@ -382,6 +387,8 @@ function Router() {
         <Route path="/xp/know-jesus" component={KnowJesusPage} />
         <Route path="/xp/:type" component={XPPage} />
         <Route path="/explore-articles" component={ExploreArticlesPage} />
+        <Route path="/books" component={BooksPage} />
+        <Route path="/books/" component={BooksPage} />
         <Route path="/gf" component={GoFurtherPage} />
         <Route path="/gf/:slug" component={GFBookPage} />
         <Route path="/gf/a-heart-after-god/the-restless-heart" component={HeartAfterGodIntroPage} />
